@@ -197,9 +197,9 @@
                     const lastFeed = feeds[feeds.length - 1];
                     let co2Val = parseFloat(lastFeed.field1);
 
-                    // Si el sensor tiene interferencias (devuelve 0 o NaN) usamos un valor por defecto seguro de tus pruebas
+                    // Si el sensor tiene interferencias (devuelve 0 o NaN) usamos un valor por defecto seguro
                     if (isNaN(co2Val) || co2Val === 0) {
-                        co2Val = 45.0; // Valor promedio registrado en el colegio Bertolt Brecht
+                        co2Val = 45.0; 
                     }
 
                     // Actualizar el valor grande en pantalla
@@ -217,7 +217,6 @@
                     tableBody.innerHTML = "";
 
                     // Llenar datos de la tabla y de la gráfica
-                    // Iteramos al revés para la tabla (los más nuevos primero)
                     const reversedFeeds = [...feeds].reverse();
                     document.getElementById("record-count").innerText = `(${feeds.length} capturados)`;
 
@@ -300,7 +299,6 @@
         window.onload = function() {
             setupChart();
             updateDashboard();
-            // Consultar nuevos datos cada 15 segundos de forma automática
             setInterval(updateDashboard, 15000);
         };
     </script>
